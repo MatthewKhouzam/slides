@@ -1,0 +1,425 @@
+<!-- =========================================================== -->
+<!-- Title -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h1>It's the Ecosystem</h1>
+    <p class="lead">A field report from Ericsson Santa Clara, PyTorchCon NA, and AGNTCon + MCPCon</p>
+    <p class="tiny">Matthew Khouzam | Ericsson Software Technology | San Jose, October 19-23, 2026</p>
+    <aside class="notes">
+        Fifteen minutes, one message. I spent a week in the Bay Area across three venues:
+        Ericsson Santa Clara, PyTorch Conference North America, and AGNTCon + MCPCon hosted by the
+        Agentic AI Foundation. Lots of tech, but the tech is not the story. The story is the
+        community, and the fact that thousands of people are already building the thing we would
+        otherwise be tempted to build alone.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- The week -->
+<!-- =========================================================== -->
+<section>
+    <h2>One Week, Three Rooms</h2>
+    <div class="threecol">
+        <div class="dbox blue">
+            <h3>Ericsson Santa Clara</h3>
+            <p class="small">Oct 19<br>Research and collaboration</p>
+        </div>
+        <div class="dbox orange" style="border-color:#ffab40;">
+            <h3>PyTorchCon NA</h3>
+            <p class="small">Oct 20-21<br>Training, inference, silicon</p>
+        </div>
+        <div class="dbox green">
+            <h3>AGNTCon + MCPCon</h3>
+            <p class="small">Oct 22-23<br>Agents, protocols, governance</p>
+        </div>
+    </div>
+    <div class="callout-blue" style="margin-top:1.2em;">
+        <span class="highlight-blue">4000+</span> people in San Jose building the open AI stack together.
+        The technology was impressive. The community was the point.
+    </div>
+    <aside class="notes">
+        Three stops in order. Santa Clara is where the internal conversation started, PyTorchCon is the
+        model and hardware layer, AGNTCon + MCPCon is the agent layer. Over four thousand people
+        attended the San Jose events. Keep that number in mind: it is the size of the community we
+        either join or compete with.
+        Event pages: pytorch.org/event/pytorch-conference-2026 and events.linuxfoundation.org.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Ericsson Santa Clara -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Stop 1: Ericsson Santa Clara</h2>
+    <p class="lead">The internal conversation that framed the week</p>
+</section>
+
+<section>
+    <h2>From "Not Invented Here" to "Contributed to Here"</h2>
+    <div class="twocol">
+        <div>
+            <h3>The NIH reflex</h3>
+            <ul class="spacious small">
+                <li>Distrust what was not built in-house</li>
+                <li>Rebuild it, own it, maintain it alone</li>
+                <li>High cost, slow, isolated</li>
+            </ul>
+        </div>
+        <div>
+            <h3>The open source flip</h3>
+            <ul class="spacious small">
+                <li>Adopt, engage, upstream</li>
+                <li>Influence comes from <span class="highlight-green">contribution</span></li>
+                <li>Ownership without isolation</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-blue">"Contributed to Here" - idea raised with Elena Fersman</div>
+    <aside class="notes">
+        The most useful idea of the Santa Clara visit came from a discussion with Elena Fersman on NIH.
+        Open source should flip the NIH mindset: instead of rejecting what was not built here, we
+        contribute to it here. We still get ownership and influence, through contribution, without
+        paying the cost of reinventing everything. This phrase is the thread for the whole talk.
+    </aside>
+</section>
+
+<section>
+    <h2>"MCP Sucks" - Then the Community Came Up</h2>
+    <ul class="spacious">
+        <li>Room sentiment on MCP vs API vs CLI: skeptical</li>
+        <li>Argument 1, <span class="highlight-blue">community</span>: a large, active ecosystem already exists</li>
+        <li>Argument 2, <span class="highlight-blue">efficiency</span>: works with tiny local models like gemma3:270m</li>
+        <li>Not a 180 - but both points were conceded</li>
+    </ul>
+    <div class="callout-green">The objection was technical. The argument that landed was the ecosystem.</div>
+    <aside class="notes">
+        In a collaboration discussion on MCP vs API vs CLI, the general vibe was "MCP sucks, we do not want
+        it." People were judging it from their immediate use case. Two points got traction: the size of
+        the community around MCP, and the fact that it runs efficiently even on a 270M parameter local model.
+        To be clear, nobody did a 180 and became an MCP fan. But both points were conceded, and the
+        conversation moved from dismissal to evaluation. Note which argument came first: community.
+        That pattern repeated all week.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: PyTorchCon -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Stop 2: PyTorch Conference NA</h2>
+    <p class="lead">"Accelerating Open Intelligence Together"</p>
+</section>
+
+<section>
+    <h2>Everyone Brought Silicon - and Everyone Speaks PyTorch</h2>
+    <table style="font-size:0.75em;">
+        <thead><tr><th>Vendor</th><th>Accelerator</th><th>Path into PyTorch</th></tr></thead>
+        <tbody>
+            <tr><td>Google</td><td>TPU</td><td>torch_tpu: ~5,000 HF models, ~450 ATen ops validated</td></tr>
+            <tr><td>AWS</td><td>Trainium</td><td>Native PyTorch, eager + torch.compile, no code changes</td></tr>
+            <tr><td>IBM</td><td>Spyre</td><td>PrivateUse1 device, 7x smaller compiler backend</td></tr>
+            <tr><td>Qualcomm / Modular</td><td>AI 200</td><td>MAX and Mojo: write a kernel once, run anywhere</td></tr>
+            <tr><td>Rebellions, Axelera, AMD</td><td>REBEL, edge NPUs, Instinct</td><td>Datacenter to edge inference</td></tr>
+        </tbody>
+    </table>
+    <div class="callout-blue">PyTorch is becoming the LLVM of AI: many models, many chips, one common layer that no single vendor owns.</div>
+    <aside class="notes">
+        The thing that struck me most at PyTorchCon was how much of it was not NVIDIA and not even AMD.
+        Google TPU, AWS Trainium, IBM Spyre, Qualcomm AI 200 through Modular, Rebellions with REBEL,
+        Axelera at the edge. They all show up at the same conference because PyTorch is the common ground:
+        write against torch, and torch.compile plus ATen lower it onto the silicon. NVIDIA still leads on
+        raw performance, but it is no longer the only way in. The ecosystem, not one vendor, decides
+        what hardware is usable.
+    </aside>
+</section>
+
+<section>
+    <h2>Sara Hooker: Using Less for More</h2>
+    <div class="twocol">
+        <div>
+            <ul class="spacious small">
+                <li>The next unlock is <span class="highlight-green">adaptivity</span>, not scale</li>
+                <li>Systems that keep learning after deployment</li>
+                <li>No catastrophic forgetting, no repeated fine-tuning cost</li>
+                <li>AutoScientist: 82% average quality gain on datasets</li>
+                <li>Echoed by Shopify: small scoped models beat frontier ones</li>
+            </ul>
+        </div>
+        <div>
+            <div class="callout-blue">
+                "My 2026 prediction: you will build and own frontier AI."
+                <p class="tiny muted">Sara Hooker, Adaption</p>
+            </div>
+        </div>
+    </div>
+    <aside class="notes">
+        Sara Hooker gave one of the best talks at PyTorchCon. Her thesis: brute-force scaling is giving way
+        to adaptive intelligence, systems that keep learning after deployment and are as efficient as
+        possible at adapting. Shopify made the same point from production: small, well-scoped models beat
+        frontier models on narrow tasks. For us this matters: frontier-class capability is within reach of
+        organizations our size, if we work with the open stack rather than around it.
+    </aside>
+</section>
+
+<section>
+    <h2>The Other Threads at PyTorchCon</h2>
+    <ul class="spacious">
+        <li><span class="highlight-blue">Observability</span>: tracing everywhere, from PyTorch internals to agent runs</li>
+        <li><span class="highlight-blue">Agents</span> as a first-class workload: AWS Strands, NVIDIA Vera Rubin</li>
+        <li><span class="highlight-blue">Production inference</span>: vLLM, llm-d on Kubernetes</li>
+        <li><span class="highlight-blue">Efficiency</span>: "intelligence per watt" (Mazin Gilbert)</li>
+        <li>Projects joining the Foundation: DeepSpeed, Ray, Helion, Safetensors</li>
+    </ul>
+    <aside class="notes">
+        Quickly, the other themes. Observability was the hallway word: once AI is a chain of reasoning and
+        tool calls, a loss curve no longer tells you what happened. This is directly in our wheelhouse with
+        Trace Compass. Agents showed up as the new workload. Mazin Gilbert framed agents as model plus harness
+        plus protocol, and proposed energy in the denominator of the reward. And the Foundation keeps absorbing
+        projects: the community consolidates rather than fragments.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: AGNTCon + MCPCon -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Stop 3: AGNTCon + MCPCon</h2>
+    <p class="lead">"Where the agentic stack is being built"</p>
+</section>
+
+<section>
+    <h2>MCP Is Already in Production</h2>
+    <table style="font-size:0.75em;">
+        <thead><tr><th>Builder</th><th>What happened</th></tr></thead>
+        <tbody>
+            <tr><td>Atlassian</td><td>15x growth in six months, 15M+ daily tool calls</td></tr>
+            <tr><td>Monday.com</td><td>Connector from 2,000 to ~85,000 accounts in eight months</td></tr>
+            <tr><td>Linear</td><td>30x more issues via MCP, more than all other channels combined</td></tr>
+        </tbody>
+    </table>
+    <div class="callout-green">The "should we use MCP?" debate is over in the market. The question is how we participate.</div>
+    <aside class="notes">
+        Numbers from David Soria Parra's keynote, co-creator of MCP at Anthropic. These are not demos.
+        Atlassian is at fifteen million tool calls a day. Linear gets more issues through MCP than every
+        other channel combined. Anthropic's roadmap: 2024 demos, 2025 coding agents, 2026 knowledge work
+        and science, 2027 operations. Operations is our domain.
+    </aside>
+</section>
+
+<section>
+    <h2>Tim O'Reilly: An Architecture of Participation</h2>
+    <div class="twocol">
+        <div style="text-align:center;">
+            <img class="shot" src="img/oreilly-ritchie-thompson.png" alt="Slide: The best mechanisms are discovered, Ken Thompson and Dennis Ritchie" style="max-height:560px;">
+        </div>
+        <div>
+            <ul class="spacious small">
+                <li>The best talk of the week</li>
+                <li>"Mechanism design is reverse game theory"</li>
+                <li>Unix: a small kernel plus cooperating utilities</li>
+                <li>Anyone can add a part or replace one</li>
+                <li>Roughly 95% of the room did not recognize Ritchie and Thompson</li>
+            </ul>
+        </div>
+    </div>
+    <aside class="notes">
+        Tim O'Reilly, "The Missing Mechanisms of the AI Economy." By far the best talk I attended.
+        His point: Thompson and Ritchie set out to build a portable OS and language, and along the way
+        designed the essential architectural mechanism of open source: a small kernel surrounded by
+        cooperating utilities, where anyone can add or replace a part. Mechanism design is reverse game
+        theory: you design the rules so the outcome you want emerges. And a sobering detail: most of the
+        room did not recognize the two people who invented the world they work in.
+    </aside>
+</section>
+
+<section>
+    <h2>MCP Is a Place to Participate</h2>
+    <div class="twocol">
+        <div style="text-align:center;">
+            <img class="shot" src="img/oreilly-participatory-market.png" alt="Slide: A participatory market for AI, winner-takes-most vs participatory" style="max-height:560px;">
+        </div>
+        <div>
+            <h3 class="highlight-orange">Winner-takes-most</h3>
+            <p class="small">Windows, iOS, Android, frontier AI models</p>
+            <h3 class="highlight-green">Participatory</h3>
+            <p class="small">Open source, the web, MCP</p>
+            <div class="callout-blue small">MCP is to agents what the Unix utility model was to software.</div>
+        </div>
+    </div>
+    <aside class="notes">
+        O'Reilly's frame for the AI market: either it becomes winner-takes-most like mobile operating systems
+        and frontier models, or it becomes participatory like open source and the web. He put MCP firmly
+        in the participatory column. My note from the talk: MCP is a place to participate. That is the
+        strategic question for Ericsson, whether we participate or watch.
+    </aside>
+</section>
+
+<section>
+    <h2>Someone Always Tries to Own the Plumbing</h2>
+    <div class="twocol">
+        <div style="text-align:center;">
+            <img class="shot" src="img/someone-owns-the-plumbing.png" alt="Slide: Someone always tries to own the plumbing" style="max-height:560px;">
+        </div>
+        <div>
+            <ul class="spacious small">
+                <li>TCP/IP, HTTP, POSIX, container runtimes</li>
+                <li>Every shift creates plumbing everyone depends on</li>
+                <li>Agent plumbing is in that window <span class="highlight">now</span></li>
+                <li>Identity, tool calls, payment, audit trails</li>
+            </ul>
+        </div>
+    </div>
+    <aside class="notes">
+        Manik Surtani asked "Who keeps it open?" and this slide answered it. Every technology shift produces
+        plumbing, and there is always a window where someone can quietly own it. For agents that window is
+        open right now. Telecom knows this story very well from standards work: the people in the room
+        decide.
+    </aside>
+</section>
+
+<section>
+    <h2>Talk to the Builders, Not the Booth</h2>
+    <ul class="spacious">
+        <li>Direct time with the Anthropic engineers who write MCP</li>
+        <li>Walked them through our tmll design using stdio transport</li>
+        <li>Reaction: "wow, stdio makes sense here!"</li>
+        <li>The spec is still shaped by real implementations - including ours</li>
+    </ul>
+    <div class="callout-blue">Influence is cheap when you show up with code.</div>
+    <aside class="notes">
+        The most valuable part was off stage. I spoke directly with Anthropic MCP developers, including
+        David Soria Parra, not business relationship managers. Showing them our tmll design, they validated
+        stdio as the right transport rather than a compromise. The point for this audience: a single engineer
+        with working code got design-level access to the protocol owners. That is what participation buys.
+    </aside>
+</section>
+
+<section>
+    <h2>A Side Observation: The Slides Were Agentic Too</h2>
+    <div class="twocol">
+        <div class="dbox blue">
+            <h3>~70%</h3>
+            <p class="small">of slides looked made with Claude</p>
+        </div>
+        <div class="dbox green">
+            <h3>~25%</h3>
+            <p class="small">of slides looked made with OpenAI</p>
+        </div>
+    </div>
+    <ul class="spacious small" style="margin-top:1em;">
+        <li>Easy to tell: nobody even changed the default CSS</li>
+        <li>Agentic tooling is already the default for this community</li>
+        <li>So is a monoculture risk in tools that write our content</li>
+    </ul>
+    <aside class="notes">
+        A lighter observation, my own informal count: roughly seventy percent of the slides I saw were
+        clearly generated with Claude and about twenty-five percent with OpenAI. You could tell because the
+        default styling was untouched. Two takeaways: this community already works agent-first, and that
+        itself is an argument for open, interoperable tooling. Yes, this deck was also made with an agent,
+        but at least the CSS is ours.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Conclusions -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>It's the Ecosystem</h2>
+    <p class="lead">What I take away, and what I think we should do</p>
+</section>
+
+<section>
+    <h2>The Pattern Across All Three Rooms</h2>
+    <ul class="spacious">
+        <li>Santa Clara: MCP skeptics conceded points on <span class="highlight-blue">community</span>, not features</li>
+        <li>PyTorchCon: hardware wins by joining a <span class="highlight-blue">common layer</span></li>
+        <li>AGNTCon: the market is <span class="highlight-blue">participatory</span>, the plumbing is up for grabs</li>
+        <li>4000+ people are already building this</li>
+    </ul>
+    <div class="callout">Going off to build our own stack means competing with 4000+ people. Joining means 4000+ collaborators.</div>
+    <aside class="notes">
+        The same pattern three times. It is rarely the technology that decides; it is the community. The
+        hardware vendors figured it out, they all ship through PyTorch. The protocol people figured it out,
+        MCP won on adoption. Our risk is the NIH reflex: building our own thing on the side. That puts us
+        against thousands of engineers. Contributing puts them on our side.
+    </aside>
+</section>
+
+<section>
+    <h2>My Conclusion: The People Are There, They Need Alignment</h2>
+    <div class="twocol">
+        <div style="text-align:center;">
+            <img class="shot" src="img/aaif-structure.png" alt="Proposed AAIF structure: three working groups under the Technical Board" style="max-height:540px;">
+        </div>
+        <div>
+            <ul class="spacious small">
+                <li>AAIF today: 8 working groups and workstreams</li>
+                <li>Specs drift away from the code they describe</li>
+                <li>Proposal: 3 project-centric WGs</li>
+                <li>Plumbing and Infra, Applications, Compliance</li>
+                <li>Shared directly with the AAIF CTO</li>
+            </ul>
+        </div>
+    </div>
+    <aside class="notes">
+        This is my own conclusion, not a conference one. The community energy is real, but it is fragmented.
+        AAIF runs eight working groups, and I heard more than one maintainer say the groups are diverging from
+        the projects. My proposal: consolidate into three groups anchored on real code. Plumbing and
+        Infrastructure owns MCP, A2A, Open Responses, Skills, and absorbs Observability. Applications owns
+        Goose, OpenSandbox, OpenEnv, AGENTS.md. Compliance owns identity, regulatory alignment, security.
+        Core maintainers with a meritocratic path, agendas published ahead of time, open breakouts.
+        I discussed this directly with the AAIF CTO. The full proposal is available on request.
+    </aside>
+</section>
+
+<section>
+    <h2>Recommendations for Ericsson</h2>
+    <ul class="spacious">
+        <li><span class="highlight-green">Contribute to Here</span>: upstream first, fork last</li>
+        <li>Show up with code: small contributions buy design-level access</li>
+        <li>Stay engaged in AAIF and help drive the WG alignment</li>
+        <li>Lead where we are credible: observability, tracing, operations</li>
+        <li>Plan for many accelerators: target PyTorch, not a chip</li>
+    </ul>
+    <div class="callout-blue">The ecosystem is the strategy. We should be in it, not next to it.</div>
+    <aside class="notes">
+        My opinion. One: adopt "Contributed to Here" as a default. Two: sustained small contributions buy
+        disproportionate influence, as the stdio conversation showed. Three: stay in AAIF and help it align;
+        the people are there. Four: observability and operations are where Ericsson is credible and where
+        the agent roadmap is heading in 2027. Five: avoid hardware lock-in by targeting the common layer.
+    </aside>
+</section>
+
+<section>
+    <h2>One More Thing: We Need a Code of Conduct Committee</h2>
+    <ul class="spacious">
+        <li>I assumed this was a solved problem. It is not.</li>
+        <li>There were incidents during the week</li>
+        <li>Fast-growing communities outpace their governance</li>
+        <li>A healthy ecosystem needs a clear, enforced code of conduct</li>
+    </ul>
+    <div class="callout">If the community is the asset, protecting the people in it is not optional.</div>
+    <aside class="notes">
+        Last point, and an important one. I thought code of conduct committees were a thing of the past,
+        something every mature community had sorted out. They are not; there were incidents this week. I will
+        not go into specifics here. The point for sponsors and managers: if our argument is that the community
+        is the asset, then a working code of conduct process is part of the infrastructure, and the AAIF needs
+        a committee with real teeth. This is something we can support.
+    </aside>
+</section>
+
+<section class="center-slide">
+    <h2>Questions</h2>
+    <p class="lead">It's the ecosystem.</p>
+    <p class="small">
+        <a href="https://pytorch.org/event/pytorch-conference-2026/">PyTorch Conference 2026</a> |
+        <a href="https://aaif.io">aaif.io</a> |
+        <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> |
+        <a href="https://www.est.tech">est.tech</a>
+    </p>
+    <p class="tiny">Matthew Khouzam | Ericsson Software Technology</p>
+    <aside class="notes">
+        Thank you. Happy to share the detailed day notes, the AGNTCon blog post, and the AAIF restructuring
+        proposal with anyone who wants them.
+    </aside>
+</section>
