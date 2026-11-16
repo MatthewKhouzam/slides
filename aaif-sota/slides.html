@@ -1,0 +1,773 @@
+<!-- =========================================================== -->
+<!-- Title -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h1>State of the Agentic AI Foundation</h1>
+    <p class="lead">AAIF-11-26 &mdash; Projects, Working Groups, and Why Agentic AI Matters</p>
+    <p class="tiny">Matthew Khouzam | Ericsson Software Technology | November 2026</p>
+    <aside class="notes">
+        This is a state-of-the-art snapshot of the Agentic AI Foundation as of November 2026.
+        Data pulled from github.com/aaif. We walk the project list, the working groups, the
+        contributor composition, the roadmaps, and close on why agentic AI matters for Ericsson.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Agentic AI = looping AI  (sets the tone up front) -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Agentic AI Means Looping AI</h2>
+    <p class="lead">Start here - everything the foundation builds exists to make this loop safe and interoperable</p>
+</section>
+
+<section>
+    <h2>The Agentic Loop</h2>
+    <div style="display:flex; justify-content:center;">
+        <object type="image/svg+xml" data="agentic-ai-animation.svg" style="width:72%; height:760px;">
+            Agentic AI loop diagram
+        </object>
+    </div>
+    <p class="slide-footer">A harness loops an LLM through tools until the goal is met</p>
+    <aside class="notes">
+        Live demo of the loop, up front to set the tone. The LLM is the reasoning engine, the harness is the
+        control loop, tools are invoked, results feed back in, and it iterates until the goal is met. This is
+        the definition of "agentic" - not one shot, but a loop. Keep this picture in mind: everything that
+        follows - MCP standardizes the tool edge, A2A standardizes agent-to-agent edges, the working groups
+        standardize how we trust, secure, and observe the loop.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Why it matters / Ericsson  (tone-setter, up front) -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Why Agentic AI Matters</h2>
+    <p class="lead">In general - and specifically for Ericsson</p>
+</section>
+
+<section>
+    <h2>Why It Matters In General</h2>
+    <ul class="spacious small">
+        <li>Agents move AI from <span class="highlight-green">answering</span> to <span class="highlight-green">acting</span> - they execute multi-step work</li>
+        <li>Open protocols (MCP, A2A) prevent a single-vendor lock-in on the agent layer</li>
+        <li>Interoperability lets agents compose across tools, data, and other agents</li>
+        <li>The hard problems - trust, identity, accuracy, observability - are shared, so a neutral foundation is the right venue</li>
+    </ul>
+    <div class="callout-blue">
+        Agentic AI is the interface layer of the next decade. Whoever sets the standards shapes the market -
+        which is why it belongs in the open.
+    </div>
+    <aside class="notes">
+        General case: agents are the shift from passive assistants to systems that do work. The open,
+        neutral foundation matters because the unsolved problems are industry-wide. This frames why the AAIF
+        exists at all - which is what the rest of the deck surveys.
+    </aside>
+</section>
+
+<section>
+    <h2>Why It Matters For Ericsson</h2>
+    <div class="twocol">
+        <div class="dbox blue">
+            <h3>Telecom &amp; Network Config</h3>
+            <ul class="small">
+                <li>Networks are vast, multi-step configuration problems - a natural fit for agentic loops</li>
+                <li>Agents can plan, apply, and verify config changes with tools in the loop</li>
+                <li>Observability + accuracy WGs map directly to carrier-grade reliability needs</li>
+            </ul>
+        </div>
+        <div class="dbox green">
+            <h3>Physical AI</h3>
+            <ul class="small">
+                <li>Agents that act on the physical world - radios, edge, RAN, devices</li>
+                <li>The loop closes with real sensors and actuators, not just software tools</li>
+                <li>Standard agent protocols let network and physical agents interoperate</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout">
+        In telecom, a 60% end-to-end agent is not acceptable. Ericsson's stake is in the
+        <span class="highlight">accuracy, reliability, and observability</span> of the loop - exactly the AAIF
+        working groups we should lead in.
+    </div>
+    <aside class="notes">
+        Ericsson angle, stated early so the audience knows our stake before the survey. Network configuration
+        is inherently a multi-step, high-stakes agentic problem. Physical AI extends the loop to real actuators
+        - RAN, edge, devices. Tie back to the accuracy math: carrier-grade means per-step accuracy must be
+        extremely high and the loop must self-verify. That is why Ericsson should be active in the
+        Observability/Traceability and Accuracy/Reliability WGs - and why aligning those WGs with the projects
+        (my later point) is in our interest.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- What is the AAIF -->
+<!-- =========================================================== -->
+<section>
+    <h2>What is the AAIF?</h2>
+    <ul class="spacious">
+        <li>The <span class="highlight-blue">Agentic AI Foundation</span> - a Linux Foundation project (<a href="https://aaif.io">aaif.io</a>)</li>
+        <li>Neutral, open home for the standards and runtimes that make AI agents interoperable</li>
+        <li>Governed by a <span class="highlight">Technical Committee</span> plus a Governing Board</li>
+        <li>Two structures do the work: <span class="highlight-green">Projects</span> (code) and <span class="highlight-orange">Working Groups</span> (standards and policy)</li>
+        <li>Founding TC members from Anthropic, Microsoft, Google, AWS, OpenAI, Block, Bloomberg, Cloudflare</li>
+    </ul>
+    <p class="slide-footer">Source: github.com/aaif/technical-committee, November 2026</p>
+    <aside class="notes">
+        The AAIF sits under the Linux Foundation, like CNCF and the PyTorch Foundation. The TC
+        chair is David Soria Parra (Anthropic); co-chair is Caitie McCaffrey (Microsoft). Note
+        the breadth of the sponsoring companies - this is the whole industry in one room.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Projects -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>The Focus in Projects</h2>
+    <p class="lead">What the foundation actually ships</p>
+</section>
+
+<section>
+    <h2>AAIF Hosted Projects (10)</h2>
+    <table>
+        <thead><tr><th>Project</th><th>Stage</th><th>What it does</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Model Context Protocol (MCP)</strong></td><td>Impact</td><td>Connect LLM apps to data and tools</td></tr>
+            <tr><td><strong>Agent2Agent (A2A)</strong></td><td>Growth</td><td>Agent-to-agent interoperability</td></tr>
+            <tr><td><strong>Agent Skills</strong></td><td>Impact</td><td>Open format to give agents new capabilities</td></tr>
+            <tr><td><strong>AGENTS.MD</strong></td><td>Impact</td><td>Standard place for agent context/instructions</td></tr>
+            <tr><td><strong>goose</strong></td><td>Impact</td><td>Open, extensible on-machine AI agent</td></tr>
+            <tr><td><strong>Open Responses</strong></td><td>Impact</td><td>Multi-provider LLM interface spec</td></tr>
+            <tr><td><strong>Agent Router</strong> / <strong>agentgateway</strong></td><td>Growth</td><td>Control plane and gateway for agent traffic</td></tr>
+            <tr><td><strong>OpenEnv</strong> / <strong>OpenSandbox</strong></td><td>Growth / Sandbox</td><td>RL environments and secure agent runtime</td></tr>
+        </tbody>
+    </table>
+    <p class="slide-footer">Source: github.com/aaif/technical-committee - Projects table</p>
+    <aside class="notes">
+        Ten hosted projects across three lifecycle stages: Sandbox, Growth, Impact. The two
+        headliners are MCP and A2A - we will come back to them. Note that the projects cover the
+        full stack: protocols (MCP, A2A), formats (Agent Skills, AGENTS.MD), runtimes (goose,
+        OpenSandbox), and infrastructure (Agent Router, agentgateway).
+    </aside>
+</section>
+
+<section>
+    <h2>Project Lifecycle Stages</h2>
+    <div class="threecol">
+        <div class="dbox yellow">
+            <h3>Sandbox</h3>
+            <p class="small">Early, experimental. Low bar to enter. OpenSandbox sits here.</p>
+        </div>
+        <div class="dbox blue">
+            <h3>Growth</h3>
+            <p class="small">Proven traction, building community. A2A, Agent Router, agentgateway, OpenEnv.</p>
+        </div>
+        <div class="dbox green">
+            <h3>Impact</h3>
+            <p class="small">Mature, widely adopted. MCP, Agent Skills, AGENTS.MD, goose, Open Responses.</p>
+        </div>
+    </div>
+    <div class="callout-blue">
+        Entry is governed by the <strong>Project Proposal Process</strong> - an issue on
+        <span class="highlight-blue">aaif/project-proposals</span>, reviewed and voted by the TC.
+    </div>
+    <p class="slide-footer">Source: aaif/technical-committee governance/project-lifecycle-policy.md</p>
+    <aside class="notes">
+        Lifecycle mirrors CNCF's Sandbox / Incubating / Graduated model. Anyone can propose a
+        project via a GitHub issue form; the TC triages, may ask for a live presentation, then votes.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- A2A vs MCP -->
+<!-- =========================================================== -->
+<section>
+    <h2>A2A and MCP: Both Live Here</h2>
+    <div class="twocol">
+        <div class="dbox green">
+            <h3>MCP</h3>
+            <p class="small"><strong>Agent &harr; Tools/Data</strong></p>
+            <ul class="small">
+                <li>Vertical: LLM app to external context</li>
+                <li>From Anthropic, Impact Stage</li>
+                <li>~9.7k stars on the spec repo</li>
+            </ul>
+        </div>
+        <div class="dbox blue">
+            <h3>A2A</h3>
+            <p class="small"><strong>Agent &harr; Agent</strong></p>
+            <ul class="small">
+                <li>Horizontal: agents talking to agents</li>
+                <li>From Google, Growth Stage</li>
+                <li>~26.5k stars on the A2A repo</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-green">
+        Not rivals - <span class="highlight-green">complementary axes</span>. MCP gives an agent hands;
+        A2A lets agents cooperate. The AAIF hosting both under one roof is the point: one neutral home
+        removes the "whose protocol wins" fight.
+    </div>
+    <p class="slide-footer">Star counts: github.com/a2aproject/A2A, github.com/modelcontextprotocol - Nov 2026</p>
+    <aside class="notes">
+        The key message: MCP and A2A are orthogonal. MCP is the vertical connection (agent reaches
+        down to tools and data). A2A is the horizontal connection (agent reaches sideways to other
+        agents). Both being AAIF projects means the industry is standardizing both layers in a neutral
+        venue instead of fragmenting. A2A came in from Google, MCP from Anthropic - direct competitors,
+        same foundation.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Composition / committers -->
+<!-- =========================================================== -->
+<section>
+    <h2>Composition: Who Writes the Code</h2>
+    <div class="twocol">
+        <div>
+            <h3 class="highlight-green">MCP spec repo</h3>
+            <ul class="small">
+                <li>Top committers: localden, dsp-ant, jspahrsummers</li>
+                <li>Heavy Anthropic + Microsoft presence (dsp-ant, CaitieM20)</li>
+                <li>TypeScript-first, spec-driven</li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="highlight-blue">A2A repo</h3>
+            <ul class="small">
+                <li>Top committers: holtskinner, kthota-g, msampathkumar</li>
+                <li>Google-led, broad external PR flow</li>
+                <li>~2.7k forks, 300+ open issues</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout">
+        Observation: flagship projects still skew toward their <span class="highlight">originating vendor</span>.
+        Healthy for velocity, a risk for neutrality. Broadening the committer base is the maturation signal to watch.
+    </div>
+    <p class="slide-footer">Source: GitHub contributors API, November 2026</p>
+    <aside class="notes">
+        Composition tells the real story. Both flagships are still dominated by their founding company's
+        engineers. That is normal for Growth/Impact stage, but the foundation's value is proven when the
+        committer base diversifies. This is also a natural lead-in to the working-group alignment argument.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- It's the ecosystem, silly! -->
+<!-- =========================================================== -->
+<section>
+    <h2>It's the Ecosystem, Silly!</h2>
+    <p class="small muted">Why a protocol - why not just call the API?</p>
+    <div class="twocol">
+        <div class="dbox red">
+            <h3 class="highlight">Call the API directly</h3>
+            <ul class="small">
+                <li>One bespoke integration, glued to one vendor</li>
+                <li>You maintain it alone, forever</li>
+                <li>Nobody else's work flows back to you</li>
+                <li>N tools x M agents = N x M integrations</li>
+            </ul>
+        </div>
+        <div class="dbox green">
+            <h3 class="highlight-green">Speak the protocol</h3>
+            <ul class="small">
+                <li>Inherit every improvement others make, for free</li>
+                <li>Talk to every other tool in the same language</li>
+                <li>N + M integrations, not N x M</li>
+                <li>Your tool is reachable by agents you never met</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-green">
+        A protocol is a bet on <span class="highlight-green">other people's work</span>. You gain their
+        improvements and they gain yours - the network effect is the product.
+    </div>
+    <p class="slide-footer">Browse the wild: mcp.aibase.com lists thousands of public MCP servers</p>
+    <aside class="notes">
+        The core "why bother" slide. An API call is a one-off: you own the integration and get nothing from
+        anyone else. A shared protocol turns an N-by-M integration problem into N-plus-M, and - more
+        importantly - every improvement anyone makes to the ecosystem accrues to you. Point people at
+        mcp.aibase.com to see the sheer number of MCP servers already published in the wild; that catalog is
+        the ecosystem argument made concrete. You adopt the protocol not because the API is hard, but because
+        you want to be part of the network - speaking the same language as every other tool and agent.
+    </aside>
+</section>
+
+<section>
+    <h2>The Ecosystem Pays Back: MCP's 16x</h2>
+    <ul class="spacious small">
+        <li>Anthropic <span class="highlight-green">opened MCP</span> as a standard instead of keeping it internal</li>
+        <li>Result: roughly <span class="highlight-green" style="font-size:1.15em;">16x adoption</span> - and still accelerating</li>
+        <li>Opening the protocol grew the pie faster than owning it ever could</li>
+        <li>Every new MCP server makes every MCP client more valuable (and vice versa)</li>
+        <li>This is why both MCP and A2A belong in a <span class="highlight-blue">neutral foundation</span>, not a single vendor</li>
+    </ul>
+    <div class="callout-blue">
+        Positive acceleration: adoption is not just higher, the <strong>rate</strong> of adoption is climbing.
+        Open standards compound.
+    </div>
+    <p class="slide-footer">Adoption figure: Anthropic, post-open-sourcing of MCP</p>
+    <aside class="notes">
+        Proof the ecosystem bet pays off. After Anthropic opened MCP rather than hoarding it, they saw about
+        16x adoption, with the growth rate itself increasing - positive acceleration, not just a bigger number.
+        The lesson for the AAIF: the value of an open protocol compounds with each participant, which is the
+        whole reason to put MCP and A2A in a neutral foundation where the whole industry can pile in. This sets
+        up the working-groups section: the ecosystem only stays coherent if the standards work is coordinated.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: Working groups -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>The Focus in Working Groups</h2>
+    <p class="lead">Where standards and policy are made</p>
+</section>
+
+<section>
+    <h2>Eleven Working Groups (+ 1 Workstream)</h2>
+    <div class="twocol">
+        <ul class="small">
+            <li><span class="highlight-blue">Accuracy &amp; Reliability</span></li>
+            <li><span class="highlight-blue">Agentic Commerce</span></li>
+            <li><span class="highlight-blue">Governance, Risk &amp; Regulatory</span></li>
+            <li><span class="highlight-blue">Identity &amp; Trust</span></li>
+            <li><span class="highlight-blue">Observability &amp; Traceability</span></li>
+            <li><span class="highlight-blue">Security &amp; Privacy</span></li>
+        </ul>
+        <ul class="small">
+            <li><span class="highlight-blue">Workflows &amp; Process Integration</span></li>
+            <li><span class="highlight-blue">Attestation</span></li>
+            <li><span class="highlight-blue">Small Business</span></li>
+            <li><span class="highlight-blue">Big Business</span></li>
+            <li><span class="highlight-blue">Academia</span></li>
+            <li><span class="highlight-orange">Taxonomy &amp; Landscape</span> - cross-WG workstream</li>
+        </ul>
+    </div>
+    <div class="callout">
+        Twelve bodies and counting. Each has its own charter, chairs, calendar, and monthly report -
+        <span class="highlight">the count itself is the fragmentation problem</span>.
+    </div>
+    <p class="slide-footer">Source: aaif/wg-* repositories + chartered groups, November 2026</p>
+    <aside class="notes">
+        Eleven working groups now, plus the Taxonomy and Landscape workstream - twelve bodies total. Beyond
+        the original seven, four more were chartered: Attestation, Small Business, Big Business, and Academia.
+        Each is public, has a charter, elected chairs, a calendar slot, and monthly TC reporting. That is a
+        lot of parallel committee overhead. Flag this explicitly: the sheer number of groups is itself the
+        fragmentation that the consolidation proposal later in the deck is meant to fix. Ericsson's entry
+        point today is Observability and Traceability.
+    </aside>
+</section>
+
+<section>
+    <h2>How a Working Group Operates</h2>
+    <ul class="spacious small">
+        <li>Public charter, public mailing list, public Discord channel</li>
+        <li>Chairs appointed by Platinum + Gold members; fixed terms</li>
+        <li>Biweekly meetings on the public LFX calendar, recorded</li>
+        <li><strong>Monthly reporting</strong> to the Technical Committee</li>
+        <li>Members participate as <span class="highlight-green">individuals</span>, not as company reps (neutrality + antitrust)</li>
+    </ul>
+    <div class="callout-blue">
+        WGs produce interoperability guidelines, taxonomies, and design patterns - the connective tissue
+        between projects.
+    </div>
+    <p class="slide-footer">Source: aaif/wg-workflows-and-process-integration/charter</p>
+    <aside class="notes">
+        Point out the neutrality clause and antitrust notice - this is a Linux Foundation hallmark and
+        matters when competitors share a table. Working groups are open; anyone can join.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Roadmaps -->
+<!-- =========================================================== -->
+<section>
+    <h2>Roadmaps: Where It Is Heading</h2>
+    <ul class="spacious small">
+        <li><span class="highlight-green">MCP</span> - richer auth, registries, elicitation, better tool semantics</li>
+        <li><span class="highlight-blue">A2A</span> - broader transport support, agent cards, discovery, enterprise auth</li>
+        <li><span class="highlight-orange">Landscape</span> - daily-generated map of the agentic ecosystem (landscape.aaif.io)</li>
+        <li>WG deliverables: common taxonomy, identity/trust patterns, observability schemas</li>
+        <li>Growing pipeline on <span class="highlight-blue">project-proposals</span> and <span class="highlight-blue">working-group-proposals</span></li>
+    </ul>
+    <div class="callout">
+        Roadmaps are repo-driven and public. The direction is clear; the <span class="highlight">coordination across
+        them is the gap</span>.
+    </div>
+    <p class="slide-footer">Source: aaif/aaif-landscape, project roadmaps, November 2026</p>
+    <aside class="notes">
+        Each project and WG tracks its roadmap in the open on GitHub. The landscape repo auto-generates a
+        daily ecosystem map. The common theme across roadmaps - identity, auth, observability, taxonomy -
+        is exactly where projects and working groups should be talking to each other.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Matthew's opinion: alignment -->
+<!-- =========================================================== -->
+<section>
+    <h2>Working Groups Should Align With Projects</h2>
+    <p class="small muted">(an opinion - Matthew Khouzam)</p>
+    <div class="twocol">
+        <div class="dbox orange" style="border-color:#ffab40">
+            <h3 class="highlight-orange">Today</h3>
+            <ul class="small">
+                <li>WGs organized by <em>theme</em> (security, identity, observability)</li>
+                <li>Projects organized by <em>artifact</em> (MCP, A2A, goose)</li>
+                <li>Risk: standards drift from the code that implements them</li>
+            </ul>
+        </div>
+        <div class="dbox green">
+            <h3 class="highlight-green">Proposed</h3>
+            <ul class="small">
+                <li>Reorganize WGs around the projects they govern</li>
+                <li>Standards land as PRs in the projects, not just documents</li>
+                <li>One clear entry point per domain for contributors</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-orange">
+        If a working group's output does not become a change in a project, the loop is not closed.
+        <strong>Align WGs to projects so the standard and the implementation move together.</strong>
+    </div>
+    <aside class="notes">
+        This is my opinion, flagged as such, and it sets up the concrete ask on the next slides. The
+        foundation has two axes - thematic WGs and artifact projects - and they currently run parallel. The
+        value multiplies when a WG owns the standards surface of specific projects, so the deliverable is a
+        merged PR, not a PDF. The next slides turn this into a concrete restructuring proposal.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- The full ask: restructure 12 WGs into 3 project-centric WGs -->
+<!-- =========================================================== -->
+<section>
+    <h2>The Ask: Restructure 12 Groups Into 3</h2>
+    <p class="small muted">(proposal - Matthew Khouzam, October 2026)</p>
+    <div class="twocol">
+        <div class="dbox red">
+            <h3 class="highlight">Today - 11 WGs + 1 workstream</h3>
+            <ul class="small">
+                <li>Accuracy, Commerce, Governance/Risk, Identity, Observability, Security</li>
+                <li>Workflows, Attestation, Small Business, Big Business, Academia</li>
+                <li>+ Taxonomy &amp; Landscape workstream</li>
+                <li><strong>The count itself fragments us</strong> - committee-heavy, decoupled from code</li>
+            </ul>
+        </div>
+        <div class="dbox green">
+            <h3 class="highlight-green">Proposed - 3 project-centric WGs</h3>
+            <ul class="small">
+                <li><strong>Plumbing &amp; Infrastructure</strong> - MCP, A2A, Agent Router, Open Responses</li>
+                <li><strong>Applications</strong> - goose, OpenSandbox, OpenEnv, AGENTS.md</li>
+                <li><strong>Compliance</strong> - identity, delegation, regulatory, attestation</li>
+                <li>Each WG anchored to real repos, not abstract themes</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-green">
+        Twelve bodies cannot each stay staffed, quorate, and coupled to the code. Consolidate into three groups
+        that each <strong>own a set of projects</strong>, so standard-setting and implementation share a room.
+    </div>
+    <aside class="notes">
+        This is the full proposal, not a first small step. The AAIF now runs eleven working groups plus the
+        Taxonomy and Landscape workstream - twelve bodies. The original seven plus four newer ones:
+        Attestation, Small Business, Big Business, and Academia. That proliferation is exactly the problem:
+        twelve groups cannot each stay staffed, quorate, and coupled to the code, and the same cross-cutting
+        experts get spread thin across all of them. The proposal consolidates everything into three
+        project-centric WGs - Plumbing and Infrastructure (protocols: MCP, A2A, Agent Router, Open Responses,
+        Agent Skills), Applications (runtimes and the business/academia constituencies: goose, OpenSandbox,
+        OpenEnv, AGENTS.md), and Compliance (identity, delegation, regulatory, security, attestation). Each
+        absorbs several current groups. Full write-up is in the restructuring proposal doc.
+    </aside>
+</section>
+
+<section>
+    <h2>How the 12 Map Into 3</h2>
+    <div class="threecol">
+        <div class="dbox blue">
+            <h3>Plumbing &amp; Infra</h3>
+            <p class="small"><strong>Anchors:</strong> MCP, A2A, Agent Router, Open Responses, Agent Skills</p>
+            <p class="small"><strong>Absorbs:</strong> Observability &amp; Traceability; Workflows &amp; Process Integration</p>
+            <p class="small"><strong>Ships:</strong> protocol specs, schemas, wire RFCs, reference SDKs</p>
+        </div>
+        <div class="dbox green">
+            <h3>Applications</h3>
+            <p class="small"><strong>Anchors:</strong> goose, OpenSandbox, OpenEnv, AGENTS.md</p>
+            <p class="small"><strong>Absorbs:</strong> Agentic Commerce; Accuracy &amp; Reliability; Taxonomy &amp; Landscape; Small Business; Big Business; Academia</p>
+            <p class="small"><strong>Ships:</strong> runtimes, CLI/GUI tools, sandbox profiles, benchmarks</p>
+        </div>
+        <div class="dbox purple">
+            <h3>Compliance</h3>
+            <p class="small"><strong>Anchors:</strong> identity, delegation, regulatory frameworks</p>
+            <p class="small"><strong>Absorbs:</strong> Governance/Risk/Regulatory; Identity &amp; Trust; Security &amp; Privacy; Attestation</p>
+            <p class="small"><strong>Ships:</strong> policy frameworks, identity specs, threat models, attestation specs</p>
+        </div>
+    </div>
+    <div class="callout-blue">
+        Every current group lands in exactly one of the three. Developers writing a PR immediately know which
+        WG governs their domain.
+    </div>
+    <aside class="notes">
+        The mapping is explicit and loses nothing: all twelve current bodies are absorbed. Plumbing takes the
+        transport-layer concerns (observability and workflow integration fold into the protocol group).
+        Applications takes commerce, accuracy/reliability, taxonomy/landscape, and the three constituency
+        groups (small business, big business, academia). Compliance takes the governance/identity/security
+        groups plus attestation, cutting across both layers. The point is a clear entry point: a
+        contributor's PR tells them which WG they are in.
+    </aside>
+</section>
+
+<section>
+    <h2>Maintainers and a New Meeting Model</h2>
+    <div class="twocol">
+        <div>
+            <h3 class="highlight-green">Core maintainers</h3>
+            <ul class="small">
+                <li>Each WG anchored by core maintainers accountable for repo + spec health</li>
+                <li>Review/merge PRs, triage issues, cut releases, keep anchors consistent</li>
+                <li>Seeded from current chairs of the absorbed groups</li>
+                <li>Earned, <strong>meritocratic</strong> path - published criteria, not a permanent seat</li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="highlight-blue">Meeting model</h3>
+            <ul class="small">
+                <li>Agendas and themes announced in advance - know "what's on the menu"</li>
+                <li>Chair (facilitation) + rotating SME (depth) co-host each session</li>
+                <li>Breakouts encouraged, announced, and publicly visible on a shared calendar</li>
+                <li>Fewer groups, broader scope, less meeting fragmentation</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-orange">
+        Broader groups stay legible through published agendas and a shared, public calendar - no overlapping
+        meetings pulling the same experts in two directions.
+    </div>
+    <aside class="notes">
+        Two mechanics make the consolidation work. First, core maintainers: distinct from chairs, they own
+        day-to-day health of the group's code and specs - PRs, issues, releases, consistency across anchor
+        projects. Seed them from today's chairs to preserve knowledge, but make the role earned and
+        meritocratic with published criteria so leadership reflects who actually does the work. Second, the
+        meeting model: because each of the three WGs now covers more ground, every meeting publishes its
+        agenda ahead of time, is co-hosted by a chair plus a rotating subject-matter expert for that week's
+        theme, and spins up public, visible breakouts for deep topics. The shared public calendar is part of
+        this - it keeps the broad groups legible and stops overlapping meetings from splitting the same
+        cross-cutting experts. Rollout is phased: board review, project mapping, then merging the biweekly
+        meetings into the new three-WG cadence.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- The ask: a common committer model -->
+<!-- =========================================================== -->
+<section>
+    <h2>And: A Common Committer Model</h2>
+    <p class="small muted">(third ask - one set of rules across every project)</p>
+    <div class="twocol">
+        <div class="dbox red">
+            <h3 class="highlight">The problem today</h3>
+            <ul class="small">
+                <li>Every project writes its own contribution and committer rules</li>
+                <li>Commit rights still skew to the <strong>founding vendor</strong> (MCP, A2A)</li>
+                <li>No shared path from contributor to committer across the foundation</li>
+                <li>Neutrality is asserted, not structurally guaranteed</li>
+            </ul>
+        </div>
+        <div class="dbox green">
+            <h3 class="highlight-green">The ask</h3>
+            <ul class="small">
+                <li>One foundation-wide committer model, inherited by every project</li>
+                <li>Published, <strong>meritocratic</strong> criteria - contribution earns commit rights</li>
+                <li>Consistent roles: contributor &rarr; committer &rarr; maintainer</li>
+                <li>Same rules whether you work on goose, MCP, or A2A</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-green">
+        A shared committer model is how you <strong>broaden the committer base</strong> we flagged earlier -
+        turning vendor-led repos into genuinely multi-vendor projects.
+    </div>
+    <aside class="notes">
+        The third ask, and it closes the loop on the composition slide from earlier. Right now each project
+        defines its own contribution and committer rules, and commit rights still cluster around the founding
+        company. That makes neutrality a claim rather than a structural guarantee. A single, foundation-wide
+        committer model - inherited by every project, with published meritocratic criteria and consistent
+        contributor/committer/maintainer roles - gives external contributors one predictable path to earning
+        commit rights no matter which project they work on. It is the structural fix for the vendor-skew we
+        saw in the composition numbers, and it pairs directly with the meritocratic core-maintainer path on
+        the previous slide.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- SECTION: AAIF in the LF ecosystem -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>Where AAIF Fits: CNCF and PyTorch Foundation</h2>
+    <p class="lead">Three siblings under one umbrella</p>
+</section>
+
+<section>
+    <h2>One Umbrella, Three Layers</h2>
+    <div class="threecol">
+        <div class="dbox blue">
+            <h3>PyTorch Foundation</h3>
+            <p class="small">The <strong>models</strong>. Train and run the neural networks - the intelligence itself.</p>
+        </div>
+        <div class="dbox purple">
+            <h3>AAIF</h3>
+            <p class="small">The <strong>agents</strong>. Protocols and runtimes that put models in a loop with tools (MCP, A2A).</p>
+        </div>
+        <div class="dbox green">
+            <h3>CNCF</h3>
+            <p class="small">The <strong>infrastructure</strong>. Kubernetes, containers, observability - where it all runs.</p>
+        </div>
+    </div>
+    <div class="callout-blue">
+        All three are <span class="highlight-blue">Linux Foundation</span> projects. An agent built on AAIF
+        standards runs a PyTorch-trained model on CNCF infrastructure. The stack is already one pipeline.
+    </div>
+    <p class="slide-footer">Linux Foundation project families, 2026</p>
+    <aside class="notes">
+        Frame it as a vertical stack: PyTorch Foundation owns the model layer, AAIF owns the agent/protocol
+        layer, CNCF owns the runtime/infra layer. They are technically continuous - a real deployment uses
+        all three. AAIF even reuses CNCF's landscape2 tooling to generate its landscape.
+    </aside>
+</section>
+
+<section>
+    <h2>Why Separate Foundations At All?</h2>
+    <ul class="spacious small">
+        <li>Technically, the boundaries are porous - AAIF reuses CNCF's <span class="highlight-blue">landscape2</span>; observability spans all three</li>
+        <li>There is no clean technical line that forces three foundations</li>
+        <li>What keeps them separate is <span class="highlight">economic, not technical</span></li>
+        <li>Each has distinct <strong>sponsors, membership dues, governing boards, and branding</strong></li>
+        <li>Separate foundations let different vendor coalitions fund and steer their own layer</li>
+    </ul>
+    <div class="callout">
+        The split is a <span class="highlight">funding and governance artifact</span>, not an engineering one.
+        If it were purely technical, this would be one foundation.
+    </div>
+    <aside class="notes">
+        The honest take: the separation is economic. Membership dues, board seats, and sponsorship money
+        flow per foundation. Different companies want to lead different layers and fund them separately.
+        Technically you could merge them tomorrow - the interfaces already line up. The boundary exists
+        because of who pays and who governs, not because of any architectural necessity.
+    </aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Takeaways -->
+<!-- =========================================================== -->
+<section>
+    <h2>Takeaways</h2>
+    <ul class="spacious small">
+        <li>AAIF hosts <span class="highlight-green">10 projects</span> and <span class="highlight-orange">11 working groups</span> - both MCP and A2A live here, as complementary axes</li>
+        <li>Composition still skews to founding vendors - broadening committers is the maturity signal</li>
+        <li><strong>Working groups should align with projects</strong> so standards ship as code (opinion)</li>
+        <li>The ask: <span class="highlight-orange">12 groups into 3 project-centric WGs</span> + a <span class="highlight-orange">common committer model</span> across all projects</li>
+        <li>AAIF, PyTorch Foundation, and CNCF are one technical stack - kept separate for <span class="highlight">economic</span> reasons</li>
+        <li>Agentic AI is looping AI: <span class="highlight-orange">0.95<sup>10</sup> &asymp; 0.60</span> - accuracy is everything</li>
+        <li>For Ericsson: network config and physical AI make the loop's reliability our core concern</li>
+    </ul>
+    <aside class="notes">Recap the load-bearing points, then invite questions.</aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Provocative closer: looping amplifies error / accuracy decay -->
+<!-- =========================================================== -->
+<section class="center-slide">
+    <h2>One Last, Uncomfortable Thought</h2>
+    <p class="lead">Leave with this - then let's argue about it</p>
+    <aside class="notes">
+        Deliberately provocative close. The survey is done; now drop the statement that gets people talking.
+        Frame it as a challenge, not a conclusion.
+    </aside>
+</section>
+
+<section>
+    <h2>Looping Amplifies Error</h2>
+    <p class="small">If a model is <span class="highlight-green">95% accurate per step</span>, success compounds multiplicatively across a loop:</p>
+    <div class="callout-orange">
+        <span class="highlight-orange" style="font-size:1.3em;">0.95<sup>10</sup> &asymp; 0.60</span>
+        &nbsp; - ten loops of a 95% step leaves you roughly <strong>60% end-to-end</strong>.
+    </div>
+    <ul class="small spacious">
+        <li>Each iteration is another multiplication, not another addition</li>
+        <li>This is why the <span class="highlight-blue">Accuracy &amp; Reliability</span> and <span class="highlight-blue">Observability</span> WGs exist</li>
+        <li>Raising per-step accuracy, or shortening the loop, pays off exponentially</li>
+    </ul>
+    <aside class="notes">
+        The inflammatory statement, saved for the end on purpose. Agents loop, and accuracy compounds. 0.95
+        to the 10th is about 0.5987 - call it 60%. A seemingly excellent 95% step becomes a coin-flippy agent
+        over ten hops. Say it plainly and let the room react - that is the point of ending here. The rebuttals
+        (verification in the loop, error correction, shorter loops) are exactly the conversation you want to
+        start, and exactly what the AAIF accuracy and observability working groups are for.
+    </aside>
+</section>
+
+<section>
+    <h2>Accuracy Decay Across Loop Iterations</h2>
+    <div style="position: relative; width: 100%; height: 760px;">
+        <canvas id="accuracyChart"></canvas>
+    </div>
+    <p class="slide-footer">End-to-end accuracy = (per-step accuracy) ^ (number of loops)</p>
+    <aside class="notes">
+        Three curves: a 99%, a 95%, and an 80% per-step model, each raised to the number of loop iterations.
+        The 95% model crosses below 60% by ten loops; the 80% model collapses to about 11%. Even 99% drops
+        to roughly 90% by ten loops. The lesson, and the debate: in a looping system per-step accuracy must be
+        very high, or you must add verification/correction inside the loop. End on the chart, then open the floor.
+    </aside>
+</section>
+
+<section class="center-slide">
+    <h2>Thank You</h2>
+    <p class="lead">Ericsson Software Technology</p>
+    <p><a href="https://aaif.io">aaif.io</a> &nbsp;|&nbsp; <a href="https://www.est.tech/">est.tech</a></p>
+    <p class="muted tiny">Questions?</p>
+    <aside class="notes">Close. Point people at aaif.io to join a working group.</aside>
+</section>
+
+<!-- =========================================================== -->
+<!-- Chart.js: accuracy decay -->
+<!-- =========================================================== -->
+<script>
+(function () {
+    var chartCreated = false;
+    function createChart() {
+        if (chartCreated) return;
+        var ctx = document.getElementById('accuracyChart');
+        if (!ctx) return;
+        chartCreated = true;
+        var loops = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        function decay(p) { return loops.map(function (n) { return +(Math.pow(p, n) * 100).toFixed(1); }); }
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: loops,
+                datasets: [
+                    { label: '99% per step', data: decay(0.99), borderColor: '#81c784', backgroundColor: 'rgba(129,199,132,0.15)', tension: 0.2, borderWidth: 3 },
+                    { label: '95% per step', data: decay(0.95), borderColor: '#ffab40', backgroundColor: 'rgba(255,171,64,0.15)', tension: 0.2, borderWidth: 3 },
+                    { label: '80% per step', data: decay(0.80), borderColor: '#ff6b6b', backgroundColor: 'rgba(255,107,107,0.15)', tension: 0.2, borderWidth: 3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fafafa', font: { size: 16 } } },
+                    tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + c.parsed.y + '%'; } } }
+                },
+                scales: {
+                    y: { min: 0, max: 100, title: { display: true, text: 'End-to-end accuracy (%)', color: '#ccc', font: { size: 15 } }, ticks: { color: '#aaa' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                    x: { title: { display: true, text: 'Number of loop iterations', color: '#ccc', font: { size: 15 } }, ticks: { color: '#aaa' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                }
+            }
+        });
+    }
+    createChart();
+    if (typeof Reveal !== 'undefined') Reveal.on('slidechanged', createChart);
+})();
+</script>
