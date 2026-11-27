@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looking to the Future of Trace Compass</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css" id="theme" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@latest/plugin/highlight/monokai.css" />
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@latest/dist/reveal.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@latest/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@latest/plugin/notes/notes.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <style>
+        @font-face {
+            font-family: 'Hilda';
+            src: url('../EricssonHilda-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body, .reveal { font-family: 'Hilda', sans-serif; }
+
+        .logo { position: absolute; top: 40px; right: 40px; z-index: 10; }
+        .logo img { width: 180px; height: auto; }
+
+        .reveal .slides { text-align: left; }
+        .reveal .slides section.center-slide { text-align: center; }
+        .reveal h1 { font-size: 2.1em; }
+        .reveal h2 { font-size: 1.5em; }
+        .reveal h3 { font-size: 1.15em; }
+        .reveal ul, .reveal ol { font-size: 0.85em; }
+        .reveal ul.spacious li { margin-bottom: 0.45em; }
+
+        .lead { font-size: 1.15em; color: #aaa; }
+        .muted { color: #888; }
+        .tiny { font-size: 0.5em; }
+        .small { font-size: 0.68em; }
+        .highlight { color: #ff6b6b; }
+        .highlight-blue { color: #4fc3f7; }
+        .highlight-green { color: #81c784; }
+        .highlight-orange { color: #ffab40; }
+
+        .reveal table { margin: 0.4em auto; border-collapse: collapse; font-size: 0.62em; }
+        .reveal table th, .reveal table td {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.28em 0.55em; text-align: left;
+        }
+        .reveal table th { background: rgba(255, 255, 255, 0.1); }
+
+        .callout { background: rgba(255,255,255,0.05); border-left: 4px solid #ff6b6b; border-radius: 8px; padding: 0.7em 1.1em; margin: 0.5em 0; }
+        .callout-blue { background: rgba(255,255,255,0.05); border-left: 4px solid #4fc3f7; border-radius: 8px; padding: 0.7em 1.1em; margin: 0.5em 0; }
+        .callout-green { background: rgba(255,255,255,0.05); border-left: 4px solid #81c784; border-radius: 8px; padding: 0.7em 1.1em; margin: 0.5em 0; }
+        .callout-orange { background: rgba(255,255,255,0.05); border-left: 4px solid #ffab40; border-radius: 8px; padding: 0.7em 1.1em; margin: 0.5em 0; }
+
+        .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; text-align: left; align-items: start; }
+        .threecol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1em; text-align: left; align-items: start; }
+
+        .dbox { border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 0.7em; text-align: center; }
+        .dbox.red { border-color: #ff6b6b; }
+        .dbox.green { border-color: #81c784; }
+        .dbox.blue { border-color: #4fc3f7; }
+        .dbox.yellow { border-color: #ffd54f; }
+        .dbox.purple { border-color: #b388ff; }
+
+        .reveal pre { width: 100%; font-size: 0.5em; }
+        .reveal pre code { max-height: 480px; }
+        .slide-footer { position: absolute; bottom: 10px; left: 20px; font-size: 0.42em; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="est-logo-white.png" alt="Ericsson Software Technology Logo">
+    </div>
+    <div class="reveal">
+        <div class="slides" id="slides-container">
+            <!-- Slides will be loaded here -->
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('#slides-container').load('slides.html', function () {
+                Reveal.initialize({
+                    controls: true,
+                    slideNumber: true,
+                    center: true,
+                    transition: 'slide',
+                    hash: true,
+                    width: 1920,
+                    height: 1080,
+                    plugins: [RevealHighlight, RevealNotes]
+                });
+                Chart.defaults.color = '#ccc';
+                Chart.defaults.borderColor = 'rgba(255,255,255,0.1)';
+            });
+        });
+    </script>
+</body>
+</html>

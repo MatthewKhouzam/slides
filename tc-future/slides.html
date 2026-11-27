@@ -1,0 +1,387 @@
+<!-- 1. Title -->
+<section class="center-slide">
+    <h1>Looking to the Future of Trace Compass</h1>
+    <p class="lead">Architecture, agents, and a closed loop between analysis and the viewer</p>
+    <p class="tiny">Matthew Khouzam | Ericsson Software Technology | December 2026</p>
+    <aside class="notes">
+        15 minute talk addressed to the students. Plan: two minutes on where I stand, four on the
+        architecture, six on the proposed agent workflow and where skills, MCPs and parsers fit, and the
+        last three on what I want you to take away. Based on a read of four repositories: org.eclipse.tracecompass,
+        org.eclipse.tracecompass.incubator, tmll and vscode-trace-extension.
+    </aside>
+</section>
+
+<!-- 2. Context + announcement -->
+<section>
+    <h2>Before We Start</h2>
+    <div class="twocol">
+        <div class="dbox blue">
+            <h3>Why I care</h3>
+            <ul class="small">
+                <li>I have worked on Trace Compass for 17 years: I am a subject matter expert</li>
+                <li>At Ericsson Software Technology (EST) we work on kernel, cloud and agentic AI</li>
+                <li>The Agentic AI Foundation (AAIF) has been convinced that the agentic lifecycle maps to a POSIX thread model</li>
+                <li>Tracing sits under all of it, and your work is directly relevant</li>
+            </ul>
+        </div>
+        <div class="dbox red">
+            <h3>The news</h3>
+            <ul class="small">
+                <li>Ericsson is not renewing its participation in the research project</li>
+                <li>I am staying in Trace Compass</li>
+                <li>I will keep supporting you</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout-blue small">This talk is for you. You are the future of this project.</div>
+    <aside class="notes">
+        Say the news plainly and early so nobody wonders about it for the rest of the talk. The research
+        project funding ends on the Ericsson side. On why I care: seventeen years on this code base, so I
+        know where the bodies are buried. And the AAIF now accepts that an agent lifecycle looks like a
+        thread lifecycle, which is exactly the problem tracers have solved for decades. My commitment to Trace Compass as a maintainer and contributor does not.
+        I will review, mentor and help you land work. Then move on: the rest of the talk is what I think
+        you should build.
+    </aside>
+</section>
+
+<!-- 3. Architecture -->
+<section>
+    <h2>General Architecture</h2>
+    <div class="threecol">
+        <div class="dbox green">
+            <h3>Ingest</h3>
+            <p class="small">Trace types and parsers<br>CTF, ftrace, perf, OTLP, Trace Event, ROS2, GPU, and more</p>
+        </div>
+        <div class="dbox blue">
+            <h3>Analyze</h3>
+            <p class="small">TMF core, state system, segment store, XML and scripted analyses, data providers</p>
+        </div>
+        <div class="dbox purple">
+            <h3>Present</h3>
+            <p class="small">Eclipse RCP views, and the Trace Server over TSP (REST) for web and VS Code</p>
+        </div>
+    </div>
+    <div class="threecol" style="margin-top:0.8em;">
+        <div class="dbox yellow">
+            <h3>Clients</h3>
+            <p class="small">Trace Compass RCP, Theia, VS Code trace extension</p>
+        </div>
+        <div class="dbox yellow">
+            <h3>TMLL (Python)</h3>
+            <p class="small">ML modules on top of TSP: anomalies, change points, correlation, capacity</p>
+        </div>
+        <div class="dbox red">
+            <h3>Agents (new)</h3>
+            <p class="small">MCP server and CLI over TMLL, chat tool inside VS Code</p>
+        </div>
+    </div>
+    <aside class="notes">
+        Left to right is the data flow. Ingest turns bytes into events. Analyze builds the state system and
+        data providers once, and everyone reuses them. Present is where the same data provider feeds the Eclipse
+        views and, through the trace server and the Trace Server Protocol, the web and VS Code clients.
+        TMLL is just another TSP client, which is why it was cheap to add ML. The agent layer is a thin
+        interface on top of TMLL. The key point: everything above the data providers is replaceable.
+    </aside>
+</section>
+
+<!-- 4. Repos -->
+<section>
+    <h2>Four Repositories, Four Roles</h2>
+    <table>
+        <thead><tr><th>Repository</th><th>Role</th><th>Language</th></tr></thead>
+        <tbody>
+            <tr><td>org.eclipse.tracecompass</td><td>Core: TMF, CTF, state system, analyses, LTTng, RCP</td><td>Java</td></tr>
+            <tr><td>org.eclipse.tracecompass.incubator</td><td>Many trace types, analyses, scripting, trace server</td><td>Java</td></tr>
+            <tr><td>vscode-trace-extension</td><td>Trace viewer in VS Code, chat integration, URI handler</td><td>TypeScript</td></tr>
+            <tr><td>tmll</td><td>ML on trace data, CLI, MCP server</td><td>Python</td></tr>
+        </tbody>
+    </table>
+    <p class="small muted">The glue between all four is the Trace Server Protocol: one REST contract, many clients.</p>
+    <aside class="notes">
+        The incubator is where new ideas land first: over forty trace type plug-ins, execution comparison,
+        GPU and ROCm analyses, scripting, and the trace server product itself. The core is the stable base.
+        Notice the three languages. A student can contribute to this project without knowing Java, because
+        the boundary is a protocol and not an API.
+    </aside>
+</section>
+
+<!-- 5. Extension points -->
+<section>
+    <h2>Where You Can Plug In</h2>
+    <ul class="spacious small">
+        <li><span class="highlight-green">Parsers:</span> a new trace type in the incubator, scaffolded by <code>skeleton/create_new_feature.py</code></li>
+        <li><span class="highlight-blue">Analyses:</span> declarative XML state providers and views, no Java needed</li>
+        <li><span class="highlight-blue">Scripting:</span> JavaScript and Python scripting plug-ins for quick experiments</li>
+        <li><span class="highlight-orange">ML modules:</span> subclass <code>BaseModule</code> in TMLL, expose it as a CLI command and an MCP tool</li>
+        <li><span class="highlight">Front ends:</span> TSP clients in TypeScript, Python and Java</li>
+    </ul>
+    <aside class="notes">
+        Five doors, ordered from cheapest to most expensive. XML analyses are the underused one: a student
+        can write a useful analysis in an afternoon. TMLL modules follow a single abstract base class so a new
+        one is a small, reviewable change. All of these are places where an agent can help you write the first
+        draft, and where you still own the review.
+    </aside>
+</section>
+
+<!-- 6. Agent layer today -->
+<section>
+    <h2>The Agent Layer Today</h2>
+    <div class="twocol">
+        <div>
+            <h3>TMLL MCP server</h3>
+            <ul class="small">
+                <li>Tools: create_experiment, list_outputs, fetch_data, fetch_timeline</li>
+                <li>Analysis: detect_anomalies, detect_changepoints, analyze_correlation, plan_capacity</li>
+                <li>Plots: plot_timeline, plot_xy_with_anomalies</li>
+                <li>Read-only hints on query tools</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Around it</h3>
+            <ul class="small">
+                <li>VS Code chat tool: <code>traceViewer_getOpenTrace</code></li>
+                <li>XML validator MCP in the incubator</li>
+                <li>An <code>add-trace-type</code> skill for scaffolding parsers</li>
+            </ul>
+        </div>
+    </div>
+    <div class="callout">
+        None of this is mainlined yet. It lives on branches and local setups. Mainlining it is the first job.
+    </div>
+    <aside class="notes">
+        Be honest about status. The MCP server, the VS Code URI handler and chat tool, the XML validator MCP
+        and the skills exist in working form, but they are not upstream in the Eclipse repositories. That is
+        both a risk and an opportunity: it is concrete, scoped work for a student, with a clear definition of done.
+    </aside>
+</section>
+
+<!-- 7. The gap -->
+<section>
+    <h2>The Gap: An Open Loop</h2>
+    <ul class="spacious small">
+        <li>An agent finds an anomaly and replies with numbers and a plot</li>
+        <li>The human cannot jump from that claim to the evidence in the viewer</li>
+        <li>Trust needs <span class="highlight-green">references</span>: trace, view, and time range</li>
+        <li>TMLL already builds <code>vscode://eclipse-cdt.vscode-trace-extension/open?trace=...&amp;output=...&amp;start=...&amp;end=...</code></li>
+        <li>The VS Code extension already handles that URI</li>
+        <li><span class="highlight">Trace Compass RCP has no equivalent</span>: I found no handler in the core repository</li>
+    </ul>
+    <aside class="notes">
+        This is the central idea. An LLM summary is a claim. A link that opens the exact trace, the exact
+        view and the exact time window is evidence. We already have this on the VS Code side. The desktop
+        Trace Compass is where most of our users and most of our heavy analyses still live, and it is
+        missing the piece. I searched the core repository for URI handlers and scheme registration and found nothing.
+    </aside>
+</section>
+
+<!-- 8. Workflow -->
+<section>
+    <h2>Proposed Workflow: Closing the Loop</h2>
+    <ol class="small">
+        <li>Developer asks the agent a question about a trace</li>
+        <li>A <span class="highlight-blue">skill</span> tells the agent the method: which outputs, which order, what to cite</li>
+        <li>The agent calls the <span class="highlight-blue">MCP</span> tools, which query the trace server over TSP</li>
+        <li>Each finding returns with a reference URI: trace, output id, start, end</li>
+        <li>The human clicks the link and the viewer opens at that exact spot</li>
+        <li>The human confirms or refutes, and the answer goes back to the agent</li>
+    </ol>
+    <div class="callout-blue small">Agent proposes. Viewer proves. Human decides.</div>
+    <aside class="notes">
+        Walk the six steps. The skill is the cheap, text-only part: it encodes expertise such as start with the
+        CPU and thread status outputs, then narrow in. The MCP is the typed interface to the data. The
+        reference URI is what closes the loop. Step six matters: the human feedback is what keeps the agent honest.
+    </aside>
+</section>
+
+<!-- 8b. POSIX thread model -->
+<section>
+    <h2>The Agentic Lifecycle as a POSIX Thread Model</h2>
+    <svg viewBox="0 0 900 330" style="width:100%;max-height:60vh;" font-family="sans-serif" font-size="15">
+        <defs>
+            <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#ccc"/></marker>
+        </defs>
+        <g fill="none" stroke="#ccc" stroke-width="2" marker-end="url(#ar)">
+            <path d="M170,60 L250,60"/><path d="M400,60 L480,60"/><path d="M630,60 L710,60"/>
+            <path d="M560,90 L560,150"/><path d="M325,90 L325,150"/><path d="M325,210 L325,250"/>
+            <path d="M560,210 L560,250"/>
+        </g>
+        <g text-anchor="middle" fill="#fff">
+            <rect x="20" y="30" width="150" height="60" rx="8" fill="#2d6a4f"/>
+            <text x="95" y="56">main thread</text><text x="95" y="76" font-size="12">user session</text>
+            <rect x="250" y="30" width="150" height="60" rx="8" fill="#1d4e89"/>
+            <text x="325" y="56">pthread_create</text><text x="325" y="76" font-size="12">spawn agent / subagent</text>
+            <rect x="480" y="30" width="150" height="60" rx="8" fill="#1d4e89"/>
+            <text x="555" y="56">running</text><text x="555" y="76" font-size="12">reason, call tools</text>
+            <rect x="710" y="30" width="170" height="60" rx="8" fill="#2d6a4f"/>
+            <text x="795" y="56">pthread_join</text><text x="795" y="76" font-size="12">collect result</text>
+            <rect x="250" y="150" width="150" height="60" rx="8" fill="#7b2d8e"/>
+            <text x="325" y="176">cond_wait</text><text x="325" y="196" font-size="12">await tool / human reply</text>
+            <rect x="480" y="150" width="150" height="60" rx="8" fill="#7b2d8e"/>
+            <text x="555" y="176">mutex_lock</text><text x="555" y="196" font-size="12">exclusive resource, approval</text>
+            <rect x="250" y="250" width="150" height="60" rx="8" fill="#a4262c"/>
+            <text x="325" y="276">signal / cancel</text><text x="325" y="296" font-size="12">interrupt, timeout, kill</text>
+            <rect x="480" y="250" width="150" height="60" rx="8" fill="#555"/>
+            <text x="555" y="276">TLS vs shared memory</text><text x="555" y="296" font-size="12">context vs shared state</text>
+            <rect x="710" y="150" width="170" height="160" rx="8" fill="#b36b00"/>
+            <text x="795" y="200">Observable</text>
+            <text x="795" y="225" font-size="12">every transition is a</text>
+            <text x="795" y="243" font-size="12">trace event, so Trace</text>
+            <text x="795" y="261" font-size="12">Compass state systems</text>
+            <text x="795" y="279" font-size="12">apply unchanged</text>
+        </g>
+    </svg>
+    <div class="callout-blue small">Agents are threads: create, run, block, signal, join. We already know how to trace those.</div>
+    <aside class="notes">
+        The AAIF has been convinced that the agentic lifecycle maps to the POSIX thread model. Spawning an agent
+        is pthread_create. Waiting on a tool call or a human is a condition wait. Exclusive resources and
+        approvals behave like mutexes. Cancel and timeout are signals. The context window is thread-local
+        storage, while files and memory stores are shared memory. Collecting a subagent result is a join.
+        The payoff for this audience: thread state, blocking and contention are what Trace Compass already
+        analyses, so agent runs can be traced with the same state system and views.
+    </aside>
+</section>
+
+<!-- 8c. Old models -->
+<section>
+    <h2>Do Not Reinvent the Wheel</h2>
+    <div class="threecol">
+        <div class="dbox red">
+            <h3>OODA</h3>
+            <p class="small"><b>About 50 years old</b> (John Boyd, 1970s)</p>
+            <p class="small">Observe, Orient, Decide, Act, then loop</p>
+        </div>
+        <div class="dbox blue">
+            <h3>MAPE-K</h3>
+            <p class="small"><b>About 25 years old</b> (IBM autonomic computing, 2001)</p>
+            <p class="small">Monitor, Analyze, Plan, Execute over shared Knowledge</p>
+        </div>
+        <div class="dbox green">
+            <h3>POSIX threads</h3>
+            <p class="small"><b>About 30 years old</b> (IEEE 1003.1c, 1995)</p>
+            <p class="small">Create, run, block, signal, join</p>
+        </div>
+    </div>
+    <table>
+        <thead><tr><th>Agent loop step</th><th>OODA</th><th>MAPE-K</th><th>Trace Compass</th></tr></thead>
+        <tbody>
+            <tr><td>Read the world</td><td>Observe</td><td>Monitor</td><td>Parsers, trace server</td></tr>
+            <tr><td>Make sense of it</td><td>Orient</td><td>Analyze</td><td>Analyses, TMLL</td></tr>
+            <tr><td>Choose</td><td>Decide</td><td>Plan</td><td>Skill, human decision</td></tr>
+            <tr><td>Do it</td><td>Act</td><td>Execute</td><td>MCP tools, URI link</td></tr>
+            <tr><td>Memory</td><td>Orient (experience)</td><td>Knowledge</td><td>State system, traces</td></tr>
+        </tbody>
+    </table>
+    <div class="callout small">Agentic AI is a new engine in an old loop. Reuse the models, vocabulary and lessons already proven.</div>
+    <aside class="notes">
+        Dates are approximate. Boyd developed OODA over the 1970s and refined it into the 1980s and 1990s,
+        so roughly fifty years. MAPE-K comes from IBM's autonomic computing initiative, announced in 2001 and
+        formalised by Kephart and Chess in 2003, so about twenty-five years. POSIX threads were standardised
+        in 1995. Every one of these predates LLMs and already answers questions agent builders keep rediscovering:
+        feedback loops, shared knowledge, concurrency, blocking, cancellation. When someone proposes a new
+        agent architecture, ask which of these it is, and what it adds. Do not reinvent the wheel.
+    </aside>
+</section>
+
+<!-- 9. URI handler -->
+<section>
+    <h2>The Trace Compass URI Handler</h2>
+    <pre><code class="language-text" data-trim>
+tracecompass://open
+    ?trace=/abs/path/to/trace
+    &amp;output=org.eclipse.tracecompass.analysis.os.linux.core.threadstatus.ThreadStatusDataProvider
+    &amp;start=1700000000000000000
+    &amp;end=1700000001000000000
+    </code></pre>
+    <ul class="small">
+        <li>Same parameters as the VS Code handler, so one MCP link format serves both</li>
+        <li>Register the scheme per OS, forward to the running instance, then open trace, view, selection</li>
+        <li>Safety: absolute paths only, never execute anything, ask before opening untrusted traces</li>
+    </ul>
+    <aside class="notes">
+        This is a proposal, not an existing feature. The scheme name is a placeholder to discuss. The
+        parameters deliberately mirror the VS Code handler: trace, output, start, end, optional relative flag.
+        The hard parts are not the parsing. They are OS registration on Linux, macOS and Windows,
+        and forwarding the request to an already running RCP instance. Security matters because a link
+        is untrusted input: validate the path, refuse anything that is not a trace, and prompt the user.
+    </aside>
+</section>
+
+<!-- 10. Where things fit -->
+<section>
+    <h2>Where Skills, MCPs and Parsers Fit</h2>
+    <table>
+        <thead><tr><th>Piece</th><th>Answers</th><th>Example</th></tr></thead>
+        <tbody>
+            <tr><td>Parser</td><td>What is in the bytes?</td><td>New trace type in the incubator</td></tr>
+            <tr><td>Analysis</td><td>What does it mean?</td><td>XML state provider, data provider</td></tr>
+            <tr><td>MCP</td><td>What can the agent do?</td><td>TMLL tools over TSP</td></tr>
+            <tr><td>Skill</td><td>How should it do it?</td><td>Triage recipe, add-trace-type</td></tr>
+            <tr><td>URI handler</td><td>How do I verify it?</td><td>Open the exact view and range</td></tr>
+        </tbody>
+    </table>
+    <p class="small muted">Skills are text, MCPs are code. Use a skill unless you need a typed, stateful tool.</p>
+    <aside class="notes">
+        Each piece answers one question. Parsers and analyses are the existing Trace Compass strength.
+        MCP gives the agent hands, skills give it judgment, the URI handler gives the human a way to check.
+        A practical rule: if it is a procedure, write a skill. If it needs a server connection, state or
+        typed results, write an MCP tool. A skill that scaffolds a parser also lowers the bar for new contributors.
+    </aside>
+</section>
+
+<!-- 11. Roadmap -->
+<section>
+    <h2>Roadmap: Mainline First</h2>
+    <table>
+        <thead><tr><th>Step</th><th>Work</th><th>Where</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Upstream the TMLL MCP server and CLI</td><td>tmll</td></tr>
+            <tr><td>2</td><td>Upstream the VS Code URI handler and chat tool</td><td>vscode-trace-extension</td></tr>
+            <tr><td>3</td><td>Design and build the Trace Compass URI handler</td><td>core RCP</td></tr>
+            <tr><td>4</td><td>Publish skills: triage, add-trace-type, XML analysis</td><td>incubator, tmll</td></tr>
+            <tr><td>5</td><td>Evaluate: does the loop find real bugs faster?</td><td>all</td></tr>
+        </tbody>
+    </table>
+    <aside class="notes">
+        Order matters. Steps one and two are reviews of code that already works. Step three is new design and
+        is the best thesis-sized piece. Step five is the one people forget: measure it on real traces
+        and report honestly, including where the agent is wrong.
+    </aside>
+</section>
+
+<!-- 12. Where to start -->
+<section>
+    <h2>Where You Can Start</h2>
+    <ul class="spacious small">
+        <li>Pick a trace format you use and write its parser with the skeleton</li>
+        <li>Write one XML analysis and let an agent draft it, then review it yourself</li>
+        <li>Add a TMLL module and expose it as an MCP tool</li>
+        <li>Prototype the URI handler on your OS and write down what broke</li>
+        <li>Build an evaluation set of traces with known root causes</li>
+    </ul>
+    <aside class="notes">
+        Each item is small enough for a term project and large enough to matter. The evaluation set is
+        the most valuable and least glamorous item, and it is what will tell us whether any of this works.
+    </aside>
+</section>
+
+<!-- 13. You are the future -->
+<section class="center-slide">
+    <h2>You Are the Future of Trace Compass</h2>
+    <p class="lead">Ericsson is not renewing in the research project. I am staying, and I will support you.</p>
+    <div class="callout-blue small" style="text-align:left;">
+        Send patches. Ask for reviews. Break things in the incubator. I will help you land it upstream.
+    </div>
+    <aside class="notes">
+        Close on the personal note. The funding changes, the project does not. Kernel, cloud and agentic AI
+        problems at Ericsson all need good tracing, so the work you do here is relevant well beyond the
+        project. Invite them to talk to me after the session.
+    </aside>
+</section>
+
+<!-- 14. Questions -->
+<section class="center-slide">
+    <h2>Questions</h2>
+    <p class="lead">Matthew Khouzam | Ericsson Software Technology</p>
+    <p class="small"><a href="https://est.tech">est.tech</a></p>
+    <aside class="notes">Leave about two minutes for questions.</aside>
+</section>
