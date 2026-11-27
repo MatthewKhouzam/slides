@@ -120,6 +120,7 @@
             <tr><td>IBM</td><td>Spyre</td><td>PrivateUse1 device, 7x smaller compiler backend</td></tr>
             <tr><td>Qualcomm / Modular</td><td>AI 200</td><td>MAX and Mojo: write a kernel once, run anywhere</td></tr>
             <tr><td>Rebellions, Axelera, AMD</td><td>REBEL, edge NPUs, Instinct</td><td>Datacenter to edge inference</td></tr>
+            <tr><td>Taalas</td><td>LLM in silicon</td><td>Open-weight model baked into the chip; bought by AMD on Nov 17</td></tr>
         </tbody>
     </table>
     <div class="callout-blue">PyTorch is becoming the LLVM of AI: many models, many chips, one common layer that no single vendor owns.</div>
@@ -130,6 +131,10 @@
         write against torch, and torch.compile plus ATen lower it onto the silicon. NVIDIA still leads on
         raw performance, but it is no longer the only way in. The ecosystem, not one vendor, decides
         what hardware is usable.
+        One more to watch: Taalas, an interesting company that puts open-weight LLMs directly in silicon.
+        The model is the chip. It was bought by AMD on November 17, which tells you open weights are now
+        valuable enough to hardwire. It is also the opposite end of the spectrum from the common layer:
+        instead of a flexible chip behind PyTorch, a fixed chip for one open model.
     </aside>
 </section>
 
@@ -295,6 +300,30 @@
 </section>
 
 <section>
+    <h2>How to Contribute: Ask the Maintainers</h2>
+    <p class="small muted">Speaking to the devs was worth it. Each project has a different front door.</p>
+    <table style="font-size:0.75em;">
+        <thead><tr><th>Project</th><th>What the maintainers told me</th></tr></thead>
+        <tbody>
+            <tr><td>Goose</td><td>Open an issue and we will code it. Your patches are not welcome.</td></tr>
+            <tr><td>A2A</td><td>Patches are welcome.</td></tr>
+            <tr><td>MCP</td><td>Open a SEP officially, but in real life talk to the committers first.</td></tr>
+        </tbody>
+    </table>
+    <div class="callout">Everyone is overwhelmed by the AI <span class="highlight">tsunAImi</span>. Read the contribution rules, then talk to a human.</div>
+    <aside class="notes">
+        This is the practical payoff of talking to developers instead of visiting booths. I asked the MCP, A2A
+        and Goose people how to contribute and got three different answers. Goose: open an issue and the
+        maintainers will write the code, patches from outside are not welcome. A2A: patches are welcome.
+        MCP: the official route is a SEP, a spec enhancement proposal, but in real life you need to talk to
+        the committers first. The common thread is load. Everyone is overwhelmed by the AI tsunami, a flood of
+        generated issues and pull requests, so a human conversation is now the cheapest way to avoid wasting
+        your own time and theirs. One practical consequence for us: pick the front door per project, do not
+        assume one workflow fits all three.
+    </aside>
+</section>
+
+<section>
     <h2>A Side Observation: The Slides Were Agentic Too</h2>
     <div class="twocol">
         <div class="dbox blue">
@@ -376,7 +405,7 @@
     <h2>Recommendations for Ericsson</h2>
     <ul class="spacious">
         <li><span class="highlight-green">Contribute to Here</span>: upstream first, fork last</li>
-        <li>Show up with code: small contributions buy design-level access</li>
+        <li>Show up with code, and talk to the committers first: each project has a different front door</li>
         <li>Stay engaged in AAIF and help drive the WG alignment</li>
         <li>Lead where we are credible: observability, tracing, operations</li>
         <li>Plan for many accelerators: target PyTorch, not a chip</li>
