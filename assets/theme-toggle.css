@@ -1,0 +1,34 @@
+/* Styles for assets/theme-toggle.js. Dark is the base; light overrides below. */
+#theme-toggle {
+    position: fixed; bottom: 14px; right: 14px; z-index: 30;
+    padding: 6px 12px; font: 14px 'Hilda', sans-serif;
+    background: rgba(128, 128, 128, 0.25);
+    border: 1px solid rgba(128, 128, 128, 0.6);
+    border-radius: 6px; cursor: pointer;
+}
+#theme-toggle:hover { background: rgba(128, 128, 128, 0.45); }
+html.theme-dark #theme-toggle { color: #fff; }
+html.theme-light #theme-toggle { color: #222; }
+
+/* Replace dark per-slide background colours (data-background-color) */
+html.theme-light .reveal .slide-background { background-color: #fff !important; }
+
+/* Photo-background slides stay dark photos: keep light text on them */
+html.theme-light .reveal section[data-background-image] {
+    --r-main-color: #fff; --r-heading-color: #fff; --r-link-color: #8fd3ff; color: #fff;
+}
+
+/* White logos become dark on a light background (not on photo slides) */
+html.theme-light .logo img { filter: invert(1); }
+
+/* Inline SVG diagrams are usually drawn for dark: keep them on a dark panel */
+html.theme-light .reveal svg { background: #1e1e1e; border-radius: 8px; }
+
+/* Common helper classes used by the decks */
+html.theme-light .lead { color: #555; }
+html.theme-light .muted { color: #666; }
+html.theme-light .slide-footer { color: #888; }
+html.theme-light .reveal table th, html.theme-light .reveal table td { border-color: rgba(0, 0, 0, 0.25); }
+html.theme-light .reveal table th { background: rgba(0, 0, 0, 0.08); }
+html.theme-light .callout, html.theme-light .callout-blue,
+html.theme-light .callout-green, html.theme-light .callout-orange { background: rgba(0, 0, 0, 0.05); }
