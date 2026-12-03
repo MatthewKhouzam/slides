@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <title>Progress Report H2 2026 - Eclipse Trace Compass</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css" id="theme" />
+    <script>
+        // Choose theme before first paint: ?theme=light|dark > saved choice > dark
+        (function () {
+            var q = new URLSearchParams(location.search).get('theme');
+            var t = (q === 'light' || q === 'dark') ? q : (localStorage.getItem('poly-theme') || 'dark');
+            if (q === 'light' || q === 'dark') localStorage.setItem('poly-theme', q);
+            document.documentElement.classList.add('theme-' + t);
+            document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/' +
+                (t === 'light' ? 'white' : 'black') + '.css" id="theme" />');
+        })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@latest/dist/reveal.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
@@ -39,9 +49,47 @@
         section[data-background-image] li {
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
+
+        /* ---- Theme toggle (dark default, light option) ---- */
+        #theme-toggle {
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            z-index: 30;
+            padding: 6px 12px;
+            font: 14px 'Hilda', sans-serif;
+            color: inherit;
+            background: rgba(128, 128, 128, 0.25);
+            border: 1px solid rgba(128, 128, 128, 0.6);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #theme-toggle:hover { background: rgba(128, 128, 128, 0.45); }
+        html.theme-dark #theme-toggle { color: #fff; }
+        html.theme-light #theme-toggle { color: #222; }
+
+        /* Light theme: replace the dark per-slide colour backgrounds */
+        html.theme-light .reveal .slide-background { background-color: #f4f6fa !important; }
+        /* Photo slides stay dark photos, so keep light text on them */
+        html.theme-light .reveal section[data-background-image] {
+            --r-main-color: #fff;
+            --r-heading-color: #fff;
+            --r-link-color: #8fd3ff;
+            color: #fff;
+        }
+        /* White logos need to be dark on a light background */
+        html.theme-light .logo img,
+        html.theme-light .reveal img[src$="ERI_vertical_RGB.svg"],
+        html.theme-light .reveal img[src*="arm-logo"] { filter: invert(1); }
+        html.theme-light .reveal section[data-background-image] img[src*="arm-logo"],
+        html.theme-light .reveal section[data-background-image] img[src$="ERI_vertical_RGB.svg"] { filter: none; }
+        /* Inline diagrams are drawn for dark; give them a dark panel */
+        html.theme-light .reveal svg { background: #0a1f1a; border-radius: 8px; }
+        html.theme-light .reveal .callout { background: rgba(0, 0, 0, 0.06); }
     </style>
 </head>
 <body>
+    <button id="theme-toggle" type="button" title="Toggle light/dark theme (T)"></button>
     <div class="logo">
         <img src="./ERI_vertical_RGB.svg" alt="Ericsson Logo">
     </div>
@@ -61,6 +109,28 @@
                 });
             });
         });
+    </script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('theme-toggle');
+            function current() { return root.classList.contains('theme-light') ? 'light' : 'dark'; }
+            function label() { btn.textContent = current() === 'light' ? '🌙 Dark' : '☀️ Light'; }
+            function setTheme(t) {
+                root.classList.remove('theme-light', 'theme-dark');
+                root.classList.add('theme-' + t);
+                document.getElementById('theme').href =
+                    'https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/' + (t === 'light' ? 'white' : 'black') + '.css';
+                localStorage.setItem('poly-theme', t);
+                label();
+            }
+            function toggle() { setTheme(current() === 'light' ? 'dark' : 'light'); }
+            btn.addEventListener('click', function (e) { toggle(); btn.blur(); });
+            document.addEventListener('keydown', function (e) {
+                if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) toggle();
+            });
+            label();
+        })();
     </script>
 </body>
 </html>
